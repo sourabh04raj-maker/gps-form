@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit GPS & Form</title>
+</head>
+<body>
+  <h2>Click the button to send your GPS location and open the form</h2>
+  <button onclick="submitWithGPS()">Send Location & Open Form</button>
+
+  <script>
+    function submitWithGPS() {
+      if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+          const gps = lat + ',' + lon;
+
+          // Replace with your real Name and Email if needed
+          const formBase = "https://docs.google.com/forms/d/e/1FAIpQLScNCXOU-IHq7U09QhKqe_MzrPBso3WcRbqRwI8LeVDrLvFu2w/viewform?usp=pp_url&entry.1779160972=Sourabh&entry.480056229=xyz";
+
+          const url = formBase + "&entry.2053210590=" + encodeURIComponent(gps);
+          window.location.href = url;
+        },
+        function(error) {
+          alert("Unable to get location: " + error.message);
+        }
+      );
+    }
+  </script>
+</body>
+</html>
